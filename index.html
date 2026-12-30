@@ -98,15 +98,7 @@
 
                 </div>
                 <!-- Language Switcher -->
-                <button id="lang-toggle"
-                    class="bg-slate-100 hover:bg-slate-200 px-3 py-1 rounded-full text-[10px] font-black text-slate-900 transition flex items-center gap-2">
-                    <span id="lang-current">JP</span>
-                    <svg xmlns="http://www.w3.org/2000/svg" class="h-3 w-3" viewBox="0 0 20 20" fill="currentColor">
-                        <path fill-rule="evenodd"
-                            d="M4 2a2 2 0 00-2 2v11a3 3 0 106 0V4a2 2 0 00-2-2H4zm1 14a1 1 0 100-2 1 1 0 000 2zm5-1.757l4.9-4.9a1 1 0 00-1.414-1.414L10 12.429l-1.486-1.486a1 1 0 10-1.414 1.414l2.9 2.9a1 1 0 001.414 0z"
-                            clip-rule="evenodd" />
-                    </svg>
-                </button>
+                <span id="lang-toggle" data-language-slot></span>
             </div>
         </div>
     </nav>
@@ -249,9 +241,6 @@
                 el.innerHTML = translation;
             });
 
-            // Toggle button text
-            document.getElementById('lang-current').textContent = ({ja:'JP',en:'EN',onva:'!A'})[currentLang];
-
             // Re-render byam icons
             setTimeout(() => {
                 if (window.renderOnva) window.renderOnva();
@@ -262,13 +251,6 @@
             currentLang = language;
             updateLanguage();
         };
-        document.getElementById('lang-toggle').setAttribute('aria-label', '言語切り替え / Switch language: 日本語 → English → !anbyam');
-        document.getElementById('lang-toggle').addEventListener('click', () => {
-            const choices = ['ja', 'en', 'onva'];
-            const next = choices[(choices.indexOf(currentLang) + 1) % choices.length];
-            if (window.EC_I18N) window.EC_I18N.setLanguage(next);
-            else window.setOnvaLanguage(next);
-        });
 
         // Initialize with data keys
         document.querySelector('h1').setAttribute('data-key', 'hero-title');
@@ -283,7 +265,7 @@
         document.querySelectorAll('main p')[1].setAttribute('data-key', 'figure-desc');
     </script>
 
-<script defer src="i18n.js?v=20261102-ui2" data-site="onva" data-languages="ja,en,onva" data-ja="東暦1928年に成立した最適化国家。18文字の !anbyam を核に、合理主義で社会と文化を再設計した世界です。" data-en="onva is a kingdom founded in East Calendar 1928. Its society and culture pursue rational design and optimization."></script>
+<script defer src="i18n.js?v=20261230-locales" data-site="onva" data-languages="ja,en,onva" data-ja="東暦1928年に成立した最適化国家。18文字の !anbyam を核に、合理主義で社会と文化を再設計した世界です。" data-en="onva is a kingdom founded in East Calendar 1928. Its society and culture pursue rational design and optimization."></script>
 </body>
 
 </html>
